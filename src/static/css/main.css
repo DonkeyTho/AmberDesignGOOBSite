@@ -1,19 +1,559 @@
-/* Placeholder stylesheet: the full mobile-first design arrives in the next step. */
+/* ====================================================================
+   Amber Design sale site: mobile-first styles
+   --------------------------------------------------------------------
+   Base styles target phones; min-width media queries add layout for
+   larger screens. Colors come from the Amber Design business card.
+
+   Contrast (WCAG): text is always near-black, or white on brown.
+   Yellow/gold/orange are used only for backgrounds and decoration,
+   because yellow text on white is unreadable.
+     • #1f1a17 on #ffffff  ≈ 17:1
+     • #ffffff on #7a4a2a  ≈ 7.4:1
+     • #1f1a17 on #f2a900  ≈ 8.6:1
+     • #1f1a17 on #e8701a  ≈ 5.5:1
+   ==================================================================== */
+
 :root {
   --color-text: #1f1a17;
+  --color-muted: #4a403a;
   --color-brown: #7a4a2a;
+  --color-brown-dark: #5c3519;
   --color-orange: #e8701a;
   --color-gold: #f2a900;
   --color-yellow: #f7e01f;
   --color-lemon: #f2f27a;
+  --color-cream: #fff8e6;
   --color-bg: #ffffff;
+  --color-focus: #1f1a17;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+
+  --radius: 0.5rem;
+  --tap-min: 3.5rem; /* 56px: comfortably above the 48px touch-target guideline */
+}
+
+/* ---------- Reset / base ------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 1.125rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18px base: easier for older readers */
   line-height: 1.6;
   color: var(--color-text);
   background: var(--color-bg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+}
+
+h2 {
+  font-size: 1.875rem;
+  color: var(--color-brown);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+a {
+  color: var(--color-brown);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--color-brown-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+.container--narrow {
+  max-width: 44rem;
+}
+
+/* ---------- Skip link: visible only when focused by keyboard ------- */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -10rem;
+  z-index: 10;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-brown);
+  color: #fff;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+  color: #fff;
+}
+
+/* ---------- Tiles (business-card squares) -------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.tile--orange { background: var(--color-orange); }
+.tile--gold   { background: var(--color-gold); }
+.tile--yellow { background: var(--color-yellow); }
+.tile--lemon  { background: var(--color-lemon); }
+.tile--brown  { background: var(--color-brown); }
+
+.tiles--hero {
+  max-width: 24rem;
+  padding: 0;
+  margin-block: var(--space-2) var(--space-3);
+}
+
+/* ---------- Ended banner ------------------------------------------- */
+
+.ended-banner {
+  background: var(--color-brown);
+  color: #fff;
+  padding: var(--space-2);
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.ended-banner p {
+  margin: 0;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+/* ---------- Hero --------------------------------------------------- */
+
+.hero {
+  background: var(--color-cream);
+  padding-block: var(--space-4);
+  border-bottom: 0.5rem solid var(--color-gold);
+}
+
+.wordmark {
+  margin: 0;
+  line-height: 1;
+}
+
+.wordmark__main {
+  display: block;
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.wordmark__sub {
+  display: block;
+  font-size: 0.875rem;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+.hero__title {
+  margin-bottom: var(--space-2);
+}
+
+.hero__kicker {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-brown);
+}
+
+.hero__shout {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin-top: var(--space-1);
+}
+
+.hero__dates {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Buttons ------------------------------------------------ */
+
+.actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: var(--tap-min);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+
+.button__icon {
+  width: 1.4em;
+  height: 1.4em;
+  flex-shrink: 0;
+}
+
+.button--primary {
+  background: var(--color-brown);
+  color: #fff;
+}
+
+.button--primary:hover {
+  background: var(--color-brown-dark);
+  color: #fff;
+}
+
+.button--secondary {
+  background: var(--color-gold);
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.button--secondary:hover {
+  background: var(--color-orange);
+  color: var(--color-text);
+}
+
+.actions__alt {
+  margin-top: var(--space-2);
+  font-size: 1rem;
+}
+
+.actions__alt a {
+  display: inline-block;
+  padding-block: 0.75rem; /* bigger tap area for a text link */
+}
+
+/* ---------- Sections ----------------------------------------------- */
+
+.section {
+  padding-block: var(--space-4);
+}
+
+.section--tinted {
+  background: var(--color-cream);
+}
+
+/* When & Where */
+
+.info-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.info-block h3 {
+  color: var(--color-muted);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-1);
+}
+
+.info-block__big {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-style: normal; /* <address> is italic by default */
+  margin-bottom: var(--space-1);
+}
+
+.hours {
+  margin: 0;
+}
+
+.hours__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: 0.5rem;
+  border-bottom: 1px solid #e6dccb;
+}
+
+.hours dt {
+  font-weight: 600;
+}
+
+.hours dd {
+  margin: 0;
+  text-align: right;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.list li + li {
+  margin-top: var(--space-1);
+}
+
+/* What's for sale */
+
+.cards {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.card {
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(31 26 23 / 0.15);
+  border-top: 0.375rem solid var(--color-gold);
+}
+
+.card:nth-child(4n + 2) { border-top-color: var(--color-orange); }
+.card:nth-child(4n + 3) { border-top-color: var(--color-yellow); }
+.card:nth-child(4n + 4) { border-top-color: var(--color-brown); }
+
+.card__body {
+  padding: var(--space-2);
+}
+
+.card__body p {
+  margin: 0;
+}
+
+.photo-link {
+  display: block;
+}
+
+.photo-link img,
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(45deg, var(--color-lemon) 0 1rem, var(--color-cream) 1rem 2rem);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.callout {
+  background: var(--color-bg);
+  border-left: 0.375rem solid var(--color-orange);
+  padding: var(--space-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 0;
+}
+
+/* Deals */
+
+.deals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.deal {
+  background: var(--color-gold);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+}
+
+.deal:nth-child(3n + 2) { background: var(--color-orange); }
+.deal:nth-child(3n + 3) { background: var(--color-yellow); }
+
+.deal__headline {
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: var(--space-1);
+}
+
+.deal__details {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Good to know */
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.fact {
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  border-left: 0.375rem solid var(--color-brown);
+}
+
+.fact h3 {
+  margin-bottom: 0.25rem;
+}
+
+.fact p {
+  margin: 0;
+}
+
+/* Thank you */
+
+.thanks {
+  margin: 0;
+}
+
+.thanks blockquote {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 0.375rem solid var(--color-gold);
+  font-size: 1.25rem;
+}
+
+.thanks figcaption {
+  font-weight: 700;
+  padding-left: var(--space-2);
+}
+
+.thanks__years {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+/* ---------- Footer ------------------------------------------------- */
+
+.footer {
+  background: var(--color-text);
+  color: #fff;
+  padding-bottom: var(--space-4);
+}
+
+.footer .container {
+  padding-top: var(--space-3);
+}
+
+.footer a {
+  color: #fff;
+}
+
+.footer__name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+/* ---------- Sale-ended state --------------------------------------- */
+
+.is-ended .hero__shout {
+  color: var(--color-muted);
+}
+
+/* ---------- Larger screens ----------------------------------------- */
+
+@media (min-width: 40rem) {
+  .container {
+    padding-inline: var(--space-3);
+  }
+
+  .wordmark__main {
+    font-size: 4rem;
+  }
+
+  .hero__shout {
+    font-size: 3.5rem;
+  }
+
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
+
+  .info-grid,
+  .cards,
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .deals {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    padding-block: var(--space-5);
+  }
+
+  .hero__shout {
+    font-size: 4.5rem;
+  }
+
+  .section {
+    padding-block: var(--space-5);
+  }
 }

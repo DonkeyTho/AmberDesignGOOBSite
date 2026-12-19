@@ -7,7 +7,7 @@
 //
 // No dependencies: Node's standard library only.
 
-import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -18,7 +18,17 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const strict = process.argv.includes("--strict");
 
-const site = { ...content, ...derive(content) };
+// images/manifest.json is written by the image script (npm run images) and
+// records each image's size, so pages can set width/height and srcset.
+const manifestPath = join(root, "images", "manifest.json");
+const images = existsSync(manifestPath) ? JSON.parse(await readFile(manifestPath, "utf8")) : {};
+
+const site = { ...content, ...derive(content), images };
+
+const missing = content.categories.filter((c) => !images[c.image]).map((c) => c.image);
+if (missing.length) {
+  console.warn(`\n⚠  No processed photo yet for: ${missing.join(", ")} (showing "photo coming soon")`);
+}
 
 // --- 2. Placeholder check -------------------------------------------------
 const placeholders = findPlaceholders(content);
