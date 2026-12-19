@@ -36,22 +36,22 @@ export default {
   //  The site turns them into "January 15 – February 28, 2027".
   // ---------------------------------------------------------------
   dates: {
-    start: "2027-01-15",
-    end: "2027-02-28",
+    start: "[START DATE]",
+    end: "[END DATE]",
   },
 
   // One line per group of days. Add or remove lines as needed.
+  // Example: { days: "Thursday – Saturday", time: "10 am – 5 pm" },
   hours: [
-    { days: "Thursday – Saturday", time: "10 am – 5 pm" },
-    { days: "Sunday", time: "12 pm – 4 pm" },
-    { days: "Monday – Wednesday", time: "Closed" },
+    { days: "[DAYS]", time: "[HOURS]" },
+    { days: "[DAYS]", time: "[HOURS]" },
   ],
 
   phone: {
-    // How the number is shown on screen:
-    display: "(555) 555-0123",
-    // Digits only, with +1 in front. This is what the phone dials:
-    dial: "+15555550123",
+    // How the number is shown on screen, e.g. "(540) 555-0123":
+    display: "[PHONE]",
+    // Digits only, with +1 in front, e.g. "+15405550123". This is what the phone dials:
+    dial: "[PHONE]",
   },
 
   address: {

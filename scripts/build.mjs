@@ -51,7 +51,7 @@ if (JSON.stringify(stamp) !== JSON.stringify(ogStamp(site))) {
   if (strict) process.exit(1);
 }
 
-if (!site.saleEnded && site.endDate < new Date()) {
+if (!site.saleEnded && site.endDate && site.endDate < new Date()) {
   console.warn("\n⚠  The sale end date has passed. Set saleEnded: true in content.js.");
 }
 
