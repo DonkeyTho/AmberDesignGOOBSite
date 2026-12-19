@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import content from "../content.js";
 import { derive, findPlaceholders } from "./lib/content-helpers.mjs";
+import { ogStamp } from "./lib/og-stamp.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -39,6 +40,15 @@ if (placeholders.length) {
     console.error("\n✖ --strict: refusing to build with placeholders.");
     process.exit(1);
   }
+}
+
+// The link-preview image has the dates and address baked in; make sure
+// it was regenerated after the last change to them.
+const stampPath = join(root, "src", "og-image.stamp.json");
+const stamp = existsSync(stampPath) ? JSON.parse(await readFile(stampPath, "utf8")) : null;
+if (JSON.stringify(stamp) !== JSON.stringify(ogStamp(site))) {
+  console.warn("\n⚠  The link-preview image is out of date with content.js. Run: npm run og");
+  if (strict) process.exit(1);
 }
 
 if (!site.saleEnded && site.endDate < new Date()) {

@@ -1,11 +1,16 @@
-// Minimal local preview server for dist/ (Node standard library only).
-// Note: Cloudflare applies _headers in production; this server does not.
+// Local preview server for dist/ (Node standard library only).
+//
+// Mimics Cloudflare Pages closely enough to catch problems before deploying:
+//   • applies the rules in dist/_headers (so CSP violations show up locally)
+//   • serves dist/404.html with status 404 for unknown paths
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
+const distRoot = dist.endsWith(sep) ? dist : dist + sep;
 const port = Number(process.env.PORT) || 8080;
 
 const TYPES = {
@@ -19,26 +24,67 @@ const TYPES = {
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
   ".json": "application/json",
+  ".txt": "text/plain; charset=utf-8",
 };
 
+/** Parse Cloudflare's _headers format into [{ pattern, set, remove }]. */
+function parseHeaders(text) {
+  const rules = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim() || line.trim().startsWith("#")) continue;
+    if (!/^\s/.test(line)) {
+      // "/images/*" → /^\/images\/.*$/
+      const source = line.trim().replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+      rules.push({ pattern: new RegExp(`^${source}$`), set: [], remove: [] });
+    } else if (rules.length) {
+      const entry = line.trim();
+      if (entry.startsWith("!")) rules.at(-1).remove.push(entry.slice(1).trim().toLowerCase());
+      else {
+        const i = entry.indexOf(":");
+        rules.at(-1).set.push([entry.slice(0, i).trim(), entry.slice(i + 1).trim()]);
+      }
+    }
+  }
+  return rules;
+}
+
+const headersFile = join(dist, "_headers");
+const rules = existsSync(headersFile) ? parseHeaders(await readFile(headersFile, "utf8")) : [];
+
+function headersFor(path) {
+  const out = new Map();
+  for (const rule of rules.filter((r) => r.pattern.test(path))) {
+    rule.remove.forEach((name) => out.delete(name));
+    for (const [name, value] of rule.set) {
+      const key = name.toLowerCase();
+      out.set(key, out.has(key) ? `${out.get(key)}, ${value}` : value);
+    }
+  }
+  return Object.fromEntries(out);
+}
+
 createServer(async (req, res) => {
-  let path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-  if (path.endsWith("/")) path += "index.html";
+  const urlPath = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  let path = urlPath.endsWith("/") ? `${urlPath}index.html` : urlPath;
+  if (!extname(path) && existsSync(join(dist, `${path}.html`))) path += ".html"; // /flyer → flyer.html
   const file = normalize(join(dist, path));
 
-  // Refuse anything that escapes dist/ (e.g. /../package.json).
-  if (!file.startsWith(dist.endsWith(sep) ? dist : dist + sep)) {
+  // Refuse anything that escapes dist/ (e.g. /../package.json), and never serve _headers.
+  if (!file.startsWith(distRoot) || path === "/_headers") {
     res.writeHead(403).end("Forbidden");
     return;
   }
 
   try {
     const body = await readFile(file);
-    res.writeHead(200, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream" });
+    res.writeHead(200, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream", ...headersFor(urlPath) });
     res.end(body);
   } catch {
-    res.writeHead(404, { "Content-Type": "text/plain" }).end("Not found");
+    const notFound = join(dist, "404.html");
+    const body = existsSync(notFound) ? await readFile(notFound) : "Not found";
+    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", ...headersFor(urlPath) });
+    res.end(body);
   }
 }).listen(port, () => {
-  console.log(`Preview: http://localhost:${port}`);
+  console.log(`Preview: http://localhost:${port}  (applying ${rules.length} _headers rules)`);
 });

@@ -13,7 +13,8 @@
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "images": "node scripts/images.mjs && node scripts/check-images.mjs",
     "check:images": "node scripts/check-images.mjs",
-    "placeholders": "node scripts/make-placeholders.mjs"
+    "placeholders": "node scripts/make-placeholders.mjs",
+    "og": "node scripts/og-image.mjs"
   },
   "license": "MIT",
   "devDependencies": {

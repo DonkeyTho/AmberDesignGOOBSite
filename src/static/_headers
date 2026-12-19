@@ -1,0 +1,38 @@
+# Cloudflare Pages response headers: https://developers.cloudflare.com/pages/configuration/headers/
+# Applied by Cloudflare on every response. (The local preview server ignores this file.)
+#
+# Content-Security-Policy, rule by rule:
+#   default-src 'none'          deny everything not explicitly allowed below
+#   script-src 'self'           JS only from this site: no inline scripts, no CDNs
+#   style-src 'self'            CSS only from this site: no inline styles
+#   img-src 'self'              photos and icons from this site only
+#   font-src 'self'             the self-hosted Marcellus font only
+#   base-uri 'none'             a <base> tag can't redirect relative links
+#   form-action 'none'          the site has no forms, so nothing may submit anywhere
+#   frame-ancestors 'none'      no other site may embed this one in a frame (clickjacking)
+#   upgrade-insecure-requests   any stray http:// request is upgraded to https://
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+
+# Link-preview image: drop the same-origin rule so apps that show previews
+# (Messages, Facebook, WhatsApp) can always load it. "!" removes a header
+# set by an earlier rule; repeating it would join both values with a comma.
+/og-image.jpg
+  ! Cross-Origin-Resource-Policy
+
+# Fonts never change under the same name: cache for a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos may be replaced under the same name, so cache for a day and
+# refresh quietly in the background for up to a week.
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

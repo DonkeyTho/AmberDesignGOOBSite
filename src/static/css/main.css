@@ -553,6 +553,21 @@ a:hover {
   margin-bottom: 0;
 }
 
+/* ---------- 404 page ----------------------------------------------- */
+
+.not-found {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding-block: var(--space-4);
+  background: linear-gradient(180deg, var(--color-cream), var(--color-bg));
+}
+
+.not-found h1 {
+  font-size: 2.5rem;
+  color: var(--color-brown);
+}
+
 /* ---------- Sale-ended state --------------------------------------- */
 
 .is-ended .hero__shout {
