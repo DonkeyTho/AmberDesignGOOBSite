@@ -11,9 +11,12 @@ export function layout(site, { title, description, path = "/", body, bodyClass =
   <title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${url}">
-  <meta name="theme-color" content="#7a4a2a">
+  <meta name="theme-color" content="#2a1a10">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Start downloading the heading font right away instead of waiting for
+       the CSS to be parsed. crossorigin is required for font preloads. -->
+  <link rel="preload" href="/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/main.css">
 </head>
 <body${bodyClass && html` class="${bodyClass}"`}>

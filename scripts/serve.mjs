@@ -17,6 +17,8 @@ const TYPES = {
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
   ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+  ".json": "application/json",
 };
 
 createServer(async (req, res) => {

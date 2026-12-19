@@ -4,29 +4,52 @@
    Base styles target phones; min-width media queries add layout for
    larger screens. Colors come from the Amber Design business card.
 
-   Contrast (WCAG): text is always near-black, or white on brown.
-   Yellow/gold/orange are used only for backgrounds and decoration,
-   because yellow text on white is unreadable.
-     • #1f1a17 on #ffffff  ≈ 17:1
-     • #ffffff on #7a4a2a  ≈ 7.4:1
-     • #1f1a17 on #f2a900  ≈ 8.6:1
-     • #1f1a17 on #e8701a  ≈ 5.5:1
+   Look: "Gallery" Marcellus headings, "Jeweler's Case" buttons
+   (espresso with a fine gold edge), on a warm ivory page.
+
+   Contrast (WCAG): text is always near-black or espresso, or cream on
+   espresso. Yellow/gold/orange are used only for backgrounds and
+   decoration, because yellow text on a light page is unreadable.
+     • #1f1a17 on #f7f0e3 (ivory)    ≈ 15.6:1
+     • #7a4a2a on #f7f0e3 (headings) ≈ 6.6:1
+     • #f7e7c6 on #2a1a10 (button)   ≈ 14:1
+     • #1f1a17 on #f2a900 (deal)     ≈ 8.6:1
+     • #1f1a17 on #e8701a (deal)     ≈ 5.5:1
    ==================================================================== */
+
+/* Marcellus by Astigmatic, SIL Open Font License 1.1 (see fonts/LICENSE-Marcellus.txt).
+   Self-hosted: no request to Google or any third party. Latin subset, 14 KB.
+   font-display: swap shows text immediately in a fallback font, then swaps. */
+@font-face {
+  font-family: "Marcellus";
+  src: url("/fonts/marcellus-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --color-text: #1f1a17;
   --color-muted: #4a403a;
   --color-brown: #7a4a2a;
   --color-brown-dark: #5c3519;
+  --color-espresso: #2a1a10;
+  --color-espresso-light: #3a2617;
+  --color-gold-edge: #c9962b;
+  --color-on-espresso: #f7e7c6;
   --color-orange: #e8701a;
   --color-gold: #f2a900;
   --color-yellow: #f7e01f;
   --color-lemon: #f2f27a;
-  --color-cream: #fff8e6;
-  --color-bg: #ffffff;
+  --color-bg: #f7f0e3;      /* warm ivory page */
+  --color-cream: #efe2cb;   /* tinted sections */
+  --color-surface: #fdf9f2; /* cards on top of the page */
+  --color-rule: #e2d3b8;    /* thin dividers */
   --color-focus: #1f1a17;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Marcellus has one weight; fallbacks are serifs most devices already have. */
+  --font-display: "Marcellus", "Palatino Linotype", Palatino, Georgia, serif;
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -69,17 +92,21 @@ img {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
+  font-weight: 400; /* Marcellus has no bold; never let the browser fake one */
+  font-synthesis: none;
   line-height: 1.2;
   margin: 0 0 var(--space-2);
 }
 
 h2 {
-  font-size: 1.875rem;
+  font-size: 2.125rem;
   color: var(--color-brown);
+  letter-spacing: 0.01em;
 }
 
 h3 {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 p {
@@ -175,7 +202,7 @@ a:hover {
 /* ---------- Hero --------------------------------------------------- */
 
 .hero {
-  background: var(--color-cream);
+  background: linear-gradient(180deg, var(--color-cream), var(--color-bg));
   padding-block: var(--space-4);
   border-bottom: 0.5rem solid var(--color-gold);
 }
@@ -187,8 +214,8 @@ a:hover {
 
 .wordmark__main {
   display: block;
+  font-family: var(--font-display);
   font-size: 3rem;
-  font-weight: 300;
   letter-spacing: 0.02em;
 }
 
@@ -206,18 +233,16 @@ a:hover {
 
 .hero__kicker {
   display: block;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.625rem;
   color: var(--color-brown);
 }
 
 .hero__shout {
   display: block;
   font-size: 2.5rem;
-  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
   margin-top: var(--space-1);
 }
 
@@ -234,46 +259,65 @@ a:hover {
   gap: var(--space-2);
 }
 
+/* "Jeweler's Case": espresso like a jewelry box, with a fine gold edge.
+   The primary button has a second hairline inside the border (two inset
+   shadows), the kind of detail you see on a ring box. */
 .button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6em;
+  gap: 0.7em;
   min-height: var(--tap-min);
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius);
-  border: 2px solid transparent;
-  font-size: 1.25rem;
-  font-weight: 700;
+  border-radius: 4px;
+  border: 1.5px solid transparent;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-decoration: none;
   text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .button__icon {
-  width: 1.4em;
-  height: 1.4em;
+  width: 1.3em;
+  height: 1.3em;
   flex-shrink: 0;
 }
 
 .button--primary {
-  background: var(--color-brown);
-  color: #fff;
+  background: var(--color-espresso);
+  color: var(--color-on-espresso);
+  border-color: var(--color-gold-edge);
+  box-shadow:
+    inset 0 0 0 3px var(--color-espresso),
+    inset 0 0 0 4px rgb(201 150 43 / 0.55);
 }
 
 .button--primary:hover {
-  background: var(--color-brown-dark);
-  color: #fff;
+  background: var(--color-espresso-light);
+  color: #fff3da;
+  box-shadow:
+    inset 0 0 0 3px var(--color-espresso-light),
+    inset 0 0 0 4px rgb(201 150 43 / 0.55);
 }
 
 .button--secondary {
-  background: var(--color-gold);
-  color: var(--color-text);
-  border-color: var(--color-text);
+  background: transparent;
+  color: var(--color-espresso);
+  border-color: var(--color-espresso);
 }
 
 .button--secondary:hover {
-  background: var(--color-orange);
-  color: var(--color-text);
+  background: var(--color-espresso);
+  color: var(--color-on-espresso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }
 
 .actions__alt {
@@ -327,7 +371,7 @@ a:hover {
   justify-content: space-between;
   gap: var(--space-2);
   padding-block: 0.5rem;
-  border-bottom: 1px solid #e6dccb;
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .hours dt {
@@ -359,7 +403,7 @@ a:hover {
 }
 
 .card {
-  background: var(--color-bg);
+  background: var(--color-surface);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 1px 3px rgb(31 26 23 / 0.15);
@@ -398,7 +442,7 @@ a:hover {
 }
 
 .callout {
-  background: var(--color-bg);
+  background: var(--color-surface);
   border-left: 0.375rem solid var(--color-orange);
   padding: var(--space-2);
   border-radius: 0 var(--radius) var(--radius) 0;
@@ -426,8 +470,8 @@ a:hover {
 .deal:nth-child(3n + 3) { background: var(--color-yellow); }
 
 .deal__headline {
-  font-size: 2.25rem;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
   line-height: 1.1;
   margin-bottom: var(--space-1);
 }
@@ -449,7 +493,7 @@ a:hover {
 }
 
 .fact {
-  background: var(--color-bg);
+  background: var(--color-surface);
   border-radius: var(--radius);
   padding: var(--space-2);
   border-left: 0.375rem solid var(--color-brown);
@@ -489,7 +533,7 @@ a:hover {
 /* ---------- Footer ------------------------------------------------- */
 
 .footer {
-  background: var(--color-text);
+  background: var(--color-espresso);
   color: #fff;
   padding-bottom: var(--space-4);
 }
@@ -503,8 +547,9 @@ a:hover {
 }
 
 .footer__name {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
   margin-bottom: 0;
 }
 
