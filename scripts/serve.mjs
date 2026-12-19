@@ -1,4 +1,4 @@
-﻿// Local preview server for dist/ (Node standard library only).
+// Local preview server for dist/ (Node standard library only).
 //
 // Mimics Cloudflare Pages closely enough to catch problems before deploying:
 //   • applies the rules in dist/_headers (so CSP violations show up locally)
