@@ -22,7 +22,7 @@ export default {
 
   // The address the site lives at. Used for the QR code, the flyer,
   // and link previews when someone texts or shares the link.
-  siteUrl: "https://amber-design-sale.pages.dev",
+  siteUrl: "https://amberdesign-sale.pages.dev",
 
   business: {
     name: "Amber Design",
