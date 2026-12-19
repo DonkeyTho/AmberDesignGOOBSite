@@ -1,4 +1,4 @@
-// Local preview server for dist/ (Node standard library only).
+﻿// Local preview server for dist/ (Node standard library only).
 //
 // Mimics Cloudflare Pages closely enough to catch problems before deploying:
 //   • applies the rules in dist/_headers (so CSP violations show up locally)
@@ -63,7 +63,7 @@ function headersFor(path) {
   return Object.fromEntries(out);
 }
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
   let path = urlPath.endsWith("/") ? `${urlPath}index.html` : urlPath;
   if (!extname(path) && existsSync(join(dist, `${path}.html`))) path += ".html"; // /flyer → flyer.html
@@ -85,6 +85,26 @@ createServer(async (req, res) => {
     res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", ...headersFor(urlPath) });
     res.end(body);
   }
-}).listen(port, () => {
-  console.log(`Preview: http://localhost:${port}  (applying ${rules.length} _headers rules)`);
+});
+
+// If the port is taken (e.g. another preview is still running), try the
+// next one instead of crashing.
+const MAX_TRIES = 10;
+let current = port;
+
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE" && current < port + MAX_TRIES - 1) {
+    console.warn(`Port ${current} is busy, trying ${current + 1}...`);
+    server.listen(++current);
+  } else {
+    console.error(err.code === "EADDRINUSE"
+      ? `✖ Ports ${port}–${current} are all busy. Close the other preview (Ctrl+C in its terminal) and retry.`
+      : err);
+    process.exit(1);
+  }
+});
+
+server.listen(current, () => {
+  console.log(`Preview: http://localhost:${current}  (applying ${rules.length} _headers rules)`);
+  console.log("Press Ctrl+C to stop.");
 });
