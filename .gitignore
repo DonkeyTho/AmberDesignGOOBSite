@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------
+# Original phone photos: NEVER commit these.
+# They contain EXIF metadata (GPS location, device, timestamps).
+# Only the processed, metadata-free copies in /images are committed.
+# ---------------------------------------------------------------
+/photos-original/*
+!/photos-original/.gitkeep
+
+# Build output: Cloudflare Pages rebuilds this on every deploy
+/dist/
+
+# Dependencies
+node_modules/
+
+# Logs and debug output
+npm-debug.log*
+*.log
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+
+# Local environment files (none are needed, but never commit them if created)
+.env
+.env.*

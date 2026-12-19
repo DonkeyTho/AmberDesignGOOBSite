@@ -1,0 +1,12 @@
+{
+  "name": "amber-design-sale-site",
+  "version": "1.0.0",
+  "description": "Static, mobile-first informational site for the Amber Design going-out-of-business sale.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {},
+  "license": "MIT"
+}
