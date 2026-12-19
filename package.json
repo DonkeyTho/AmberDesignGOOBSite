@@ -10,7 +10,14 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:strict": "node scripts/build.mjs --strict",
-    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "images": "node scripts/images.mjs && node scripts/check-images.mjs",
+    "check:images": "node scripts/check-images.mjs",
+    "placeholders": "node scripts/make-placeholders.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "exifr": "^7.1.3",
+    "sharp": "^0.35.6"
+  }
 }

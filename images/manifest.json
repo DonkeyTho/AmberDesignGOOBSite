@@ -1,0 +1,38 @@
+{
+  "placeholder-fixtures": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "placeholder-gifts": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "placeholder-jewelry": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "placeholder-stones": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  }
+}
